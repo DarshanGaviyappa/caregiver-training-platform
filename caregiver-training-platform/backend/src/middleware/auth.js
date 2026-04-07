@@ -13,11 +13,20 @@ const authenticateToken = async (req, res, next) => {
       return res.status(401).json({ error: 'Access token required' });
     }
 
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    let decoded;
+    try {
+      decoded = jwt.verify(token, process.env.JWT_SECRET);
+    } catch (jwtError) {
+      console.error('❌ Auth error:', jwtError.message);
+      // Return 401 for ALL token errors (expired, invalid, etc.)
+      // This ensures the frontend redirects to login automatically
+      return res.status(401).json({ error: 'Invalid or expired token' });
+    }
+
     console.log('✅ Token decoded - User ID:', decoded.userId);
 
     const user = await User.findById(decoded.userId).select('-password');
-    
+
     if (!user) {
       console.log('❌ User not found');
       return res.status(401).json({ error: 'User not found' });
@@ -30,11 +39,11 @@ const authenticateToken = async (req, res, next) => {
       firstName: user.firstName,
       lastName: user.lastName
     };
-    
+
     next();
   } catch (error) {
-    console.error('❌ Auth error:', error.message);
-    return res.status(403).json({ error: 'Invalid token' });
+    console.error('❌ Auth middleware error:', error.message);
+    return res.status(500).json({ error: 'Server error during authentication' });
   }
 };
 
