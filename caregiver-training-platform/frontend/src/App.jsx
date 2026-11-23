@@ -5,6 +5,7 @@ import TrainingModule from "./pages/TrainingModule";
 import ModuleDetail from "./pages/ModuleDetail";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
+import AnalyticsDashboard from "./pages/AnalyticsDashboard";
 
 const ProtectedRoute = ({ children }) => {
   const token = localStorage.getItem("authToken");
@@ -13,41 +14,16 @@ const ProtectedRoute = ({ children }) => {
 
 function App() {
   const isAuthenticated = !!localStorage.getItem("authToken");
-
   return (
     <Router>
       <Routes>
         <Route path="/login" element={<Login />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/reset-password/:token" element={<ResetPassword />} />
-
-        <Route
-          path="/dashboard"
-          element={
-            <ProtectedRoute>
-              <Dashboard />
-            </ProtectedRoute>
-          }
-        />
-
-        <Route
-          path="/module/:moduleId"
-          element={
-            <ProtectedRoute>
-              <ModuleDetail />
-            </ProtectedRoute>
-          }
-        />
-
-        <Route
-          path="/training/:id"
-          element={
-            <ProtectedRoute>
-              <TrainingModule />
-            </ProtectedRoute>
-          }
-        />
-
+        <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+        <Route path="/module/:moduleId" element={<ProtectedRoute><ModuleDetail /></ProtectedRoute>} />
+        <Route path="/training/:id" element={<ProtectedRoute><TrainingModule /></ProtectedRoute>} />
+        <Route path="/analytics" element={<ProtectedRoute><AnalyticsDashboard /></ProtectedRoute>} />
         <Route path="/" element={<Navigate to={isAuthenticated ? "/dashboard" : "/login"} replace />} />
       </Routes>
     </Router>

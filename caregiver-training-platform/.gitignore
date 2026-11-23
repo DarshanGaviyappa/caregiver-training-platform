@@ -1,0 +1,52 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+build/
+
+# Spark
+spark-warehouse/
+metastore_db/
+*.crc
+
+# macOS and logs
+.DS_Store
+*.log
+
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+dist/
+build/
+spark-warehouse/
+metastore_db/
+
+# Generated data
+data-platform/raw_landing/
+data-platform/exports/
